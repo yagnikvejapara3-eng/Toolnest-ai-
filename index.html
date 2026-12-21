@@ -446,11 +446,22 @@ const sentences=t.split(/[.!?]+/).filter(x=>x.trim()).length;
 showResult(`Words: ${words}\nCharacters: ${chars}\nSentences: ${sentences}`);
 }
 function convertCase(type){
-let t=getInput();
-if(type==='upper')t=t.toUpperCase();
-if(type==='lower')t=t.toLowerCase();
-if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-showResult(t);
+    let t = getInput();
+
+    if(type === 'upper'){
+        t = t.toUpperCase();
+    }
+
+    if(type === 'lower'){
+        t = t.toLowerCase();
+    }
+
+    if(type === 'title'){
+        t = t.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    showResult(t);
+}
 }
 function removeDuplicates(){
 const lines=getInput().split('\n');

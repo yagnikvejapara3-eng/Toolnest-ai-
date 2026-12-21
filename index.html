@@ -446,25 +446,21 @@ const sentences=t.split(/[.!?]+/).filter(x=>x.trim()).length;
 showResult(`Words: ${words}\nCharacters: ${chars}\nSentences: ${sentences}`);
 }
 function convertCase(type){
-    let t = getInput();
+    let t = document.getElementById('mainInput').value;
 
-    switch(type){
-        case 'upper':
-            t = t.toUpperCase();
-            break;
-
-        case 'lower':
-            t = t.toLowerCase();
-            break;
-
-        case 'title':
-            t = t.toLowerCase().replace(/\b([a-z])/g, function(match){
-                return match.toUpperCase();
-            });
-            break;
+    if(type === 'upper'){
+        t = t.toUpperCase();
+    }
+    else if(type === 'lower'){
+        t = t.toLowerCase();
+    }
+    else if(type === 'title'){
+        t = t.toLowerCase().replace(/\b[a-z]/g, function(c){
+            return c.toUpperCase();
+        });
     }
 
-    showResult(t);
+    document.getElementById('result').textContent = t;
 }
 function removeDuplicates(){
 const lines=getInput().split('\n');

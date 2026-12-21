@@ -446,10 +446,10 @@ const sentences=t.split(/[.!?]+/).filter(x=>x.trim()).length;
 showResult(`Words: ${words}\nCharacters: ${chars}\nSentences: ${sentences}`);
 }
 function convertCase(type){
-  alert("Function Called");
-    alert("Case Converter is working!");
+    let inputElement = document.getElementById('mainInput');
+    let resultElement = document.getElementById('result');
 
-    let t = document.getElementById('mainInput').value;
+    let t = inputElement.value;
 
     if(type === 'upper'){
         t = t.toUpperCase();
@@ -458,10 +458,12 @@ function convertCase(type){
         t = t.toLowerCase();
     }
     else if(type === 'title'){
-        t = t.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+        t = t.toLowerCase().replace(/\b[a-z]/g, function(c){
+            return c.toUpperCase();
+        });
     }
 
-    document.getElementById('result').textContent = t;
+    resultElement.innerText = t || 'Please enter some text.';
 }
 function removeDuplicates(){
 const lines=getInput().split('\n');

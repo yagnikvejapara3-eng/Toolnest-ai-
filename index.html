@@ -448,16 +448,20 @@ showResult(`Words: ${words}\nCharacters: ${chars}\nSentences: ${sentences}`);
 function convertCase(type){
     let t = getInput();
 
-    if(type === 'upper'){
-        t = t.toUpperCase();
-    }
+    switch(type){
+        case 'upper':
+            t = t.toUpperCase();
+            break;
 
-    if(type === 'lower'){
-        t = t.toLowerCase();
-    }
+        case 'lower':
+            t = t.toLowerCase();
+            break;
 
-    if(type === 'title'){
-        t = t.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+        case 'title':
+            t = t.toLowerCase().replace(/\b([a-z])/g, function(match){
+                return match.toUpperCase();
+            });
+            break;
     }
 
     showResult(t);

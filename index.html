@@ -446,6 +446,8 @@ const sentences=t.split(/[.!?]+/).filter(x=>x.trim()).length;
 showResult(`Words: ${words}\nCharacters: ${chars}\nSentences: ${sentences}`);
 }
 function convertCase(type){
+    alert("Case Converter is working!");
+
     let t = document.getElementById('mainInput').value;
 
     if(type === 'upper'){
@@ -455,9 +457,7 @@ function convertCase(type){
         t = t.toLowerCase();
     }
     else if(type === 'title'){
-        t = t.toLowerCase().replace(/\b[a-z]/g, function(c){
-            return c.toUpperCase();
-        });
+        t = t.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
     }
 
     document.getElementById('result').textContent = t;

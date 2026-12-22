@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yagnikvejapara3-eng.github.io/Toolnest-ai-/sitemap.xml

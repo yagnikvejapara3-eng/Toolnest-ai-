@@ -4,10 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreeAITools Hub | 52 Free Online Tools</title>
-<meta name="description" content="Explore 52 free online tools for writing, SEO, images, developers and productivity.">
+<meta name="description" content="Use 52 free online tools for writing, SEO, social media, image editing, developer tasks and everyday calculations. Fast, simple and free.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yagnikvejapara3-eng.github.io/Toolnest-ai-/">
 <meta name="theme-color" content="#090d19">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeAITools Hub">
+<meta property="og:title" content="FreeAITools Hub | 52 Free Online Tools">
+<meta property="og:description" content="Explore 52 free online tools for writing, SEO, images, developers and productivity.">
+<meta property="og:url" content="https://yagnikvejapara3-eng.github.io/Toolnest-ai-/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FreeAITools Hub | 52 Free Online Tools">
+<meta name="twitter:description" content="Explore 52 free online tools for writing, SEO, images, developers and productivity.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237867ed'/%3E%3Ctext x='50' y='66' font-size='55' text-anchor='middle' fill='white' font-family='Arial'%3EF%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "FreeAITools Hub",
+  "url": "https://yagnikvejapara3-eng.github.io/Toolnest-ai-/",
+  "description": "Free online tools for writing, SEO, social media, image editing, developer tasks and productivity."
+}
+</script>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LV2L9CLJE5"></script>
 <script>
@@ -51,7 +73,12 @@ nav a{color:#ccc;text-decoration:none;margin-left:15px}
 .close{float:right;background:#343c55;color:white;border:0;padding:7px 12px;border-radius:6px;cursor:pointer}
 footer{margin-top:50px;padding:40px 7%;text-align:center;background:#111827;color:#9ba4b7}
 footer a{color:#a99cff;margin:0 8px;text-decoration:none}
-@media(max-width:600px){.hero h1{font-size:30px}.container{padding:25px 5%}.stats{gap:15px}header{padding:15px 5%}}
+@media(max-width:600px){
+.hero h1{font-size:30px}
+.container{padding:25px 5%}
+.stats{gap:15px}
+header{padding:15px 5%}
+}
 </style>
 </head>
 
@@ -59,14 +86,18 @@ footer a{color:#a99cff;margin:0 8px;text-decoration:none}
 
 <header>
 <div class="logo">FreeAITools <span>Hub.</span></div>
-<nav><a href="#home">Home</a><a href="#tools">Tools</a><a href="#about">About</a></nav>
+<nav>
+<a href="#home">Home</a>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
 </header>
 
 <section class="hero" id="home">
 <h1>Free Tools for Everyone.<br><span>All in One Place.</span></h1>
 <p>Discover useful free online tools for writing, SEO, images and productivity.</p>
 <div class="search">
-<input id="searchInput" placeholder="Search your favorite tool...">
+<input id="searchInput" type="search" aria-label="Search tools" placeholder="Search your favorite tool...">
 <button onclick="searchTools()">Search</button>
 </div>
 <div class="stats">
@@ -116,8 +147,7 @@ footer a{color:#a99cff;margin:0 8px;text-decoration:none}
 <p>© 2026 FreeAITools Hub. All Rights Reserved.</p>
 </footer>
 
-<script>
-const tools=[
+<script>const tools=[
 ['word','Word Counter','Writing','📝','Count words and characters.'],
 ['case','Case Converter','Writing','🔠','Convert uppercase and lowercase.'],
 ['duplicate','Remove Duplicate Lines','Writing','🧹','Remove repeated lines.'],
@@ -170,7 +200,9 @@ const tools=[
 ['binary','Text to Binary Converter','Developer','💻','Convert text and binary.'],
 ['uuid','UUID Generator','Developer','🆔','Generate UUID.'],
 ['timestamp','Unix Timestamp Converter','Developer','🕒','Convert Unix timestamps.']
-];const grid=document.getElementById('toolGrid');
+];
+
+const grid=document.getElementById('toolGrid');
 const area=document.getElementById('toolArea');
 const content=document.getElementById('toolContent');
 
@@ -196,111 +228,369 @@ let q=document.getElementById('searchInput').value.toLowerCase();
 render(tools.filter(t=>t.join(' ').toLowerCase().includes(q)));
 }
 document.getElementById('searchInput').addEventListener('input',searchTools);
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchTools();});
 
 function openTool(id){
 let t=tools.find(x=>x[0]===id);
+if(!t)return;
 document.getElementById('toolTitle').textContent=t[1];
 area.style.display='block';
-let input='<textarea id="mainInput" placeholder="Enter your text here..."></textarea>';
-let output='<div class="result" id="result">Your result will appear here.</div>';
+content.innerHTML='';
 let fields='';
-if(['caption','hashtag','seo','meta','density','schema','og'].includes(id))
-fields+='<input id="topic" placeholder="Enter topic or keyword">';
-if(id==='replace')fields+='<input id="findText" placeholder="Find"><input id="replaceText" placeholder="Replace with">';
-if(id==='diff')fields+='<textarea id="textA" placeholder="First text"></textarea><textarea id="textB" placeholder="Second text"></textarea>';
-if(id==='serp')fields+='<input id="serpTitle" placeholder="Page title"><input id="serpUrl" placeholder="Page URL"><textarea id="serpDesc" placeholder="Description"></textarea>';
-if(id==='password')fields+='<input id="passLength" type="number" value="16" min="6" max="64">';
-if(id==='age')fields+='<input id="birthDate" type="date">';
-if(['percent','discount','gst'].includes(id))fields+='<input id="numberA" type="number" placeholder="Amount"><input id="numberB" type="number" placeholder="Percentage / GST rate">';
-if(id==='bmi')fields+='<input id="height" type="number" placeholder="Height in cm"><input id="weight" type="number" placeholder="Weight in kg">';
-if(id==='unit')fields+='<select id="unitType"><option value="km-mi">Kilometres to miles</option><option value="mi-km">Miles to kilometres</option><option value="kg-lb">Kilograms to pounds</option><option value="lb-kg">Pounds to kilograms</option><option value="c-f">Celsius to Fahrenheit</option><option value="f-c">Fahrenheit to Celsius</option></select><input id="unitValue" type="number" placeholder="Value">';
-if(id==='strength')fields+='<input id="passwordCheck" type="password" placeholder="Enter password">';
-if(id==='timestamp')fields+='<input id="dateValue" type="datetime-local"><input id="unixValue" type="number" placeholder="Unix timestamp">';
+if(['word','case','duplicate','summary','charcount','sentence','reading','reverse','spaces','slug','replace','diff','density','htmlfmt','cssfmt','jsfmt','json','jsonvalid','htmltext','url','base64','binary','lorem'].includes(id))
+fields+='<textarea id="inputText" placeholder="Enter your text here..."></textarea>';
+if(['replace'].includes(id))fields+='<input id="findText" placeholder="Find text"><input id="replaceText" placeholder="Replace with">';
+if(id==='diff')fields+='<textarea id="secondText" placeholder="Enter second text..."></textarea>';
+if(['caption','hashtag','seo','meta'].includes(id))fields+='<input id="topic" placeholder="Enter topic or keyword">';
 if(['compress','resize','crop','png','jpg','imgbase64','color','favicon'].includes(id))
-fields+='<input type="file" id="imageFile" accept="image/*"><input id="imgWidth" type="number" placeholder="Width (for resize)"><input id="imgHeight" type="number" placeholder="Height (for resize)"><input id="quality" type="range" min="10" max="95" value="70"><div id="imageResult" class="result">Choose an image.</div>';
-if(id==='qr')fields+='<input id="qrText" placeholder="Enter text or URL"><div id="qrResult" class="result"></div>';
-if(id==='speech')fields+='<select id="voiceRate"><option value="1">Normal speed</option><option value=".8">Slow</option><option value="1.2">Fast</option></select>';
-content.innerHTML=fields+((id==='compress'||id==='resize'||id==='crop'||id==='png'||id==='jpg'||id==='imgbase64'||id==='color'||id==='favicon')?'':input)+output+
-'<button class="tool-btn" onclick="runTool(\''+id+'\')">Run Tool</button>'+
-'<button class="tool-btn" onclick="copyResult()">Copy Result</button>'+
-(id==='speech'?'<button class="tool-btn" onclick="stopSpeech()">Stop</button>':'');
-if(id==='uuid')runTool(id);
-if(document.getElementById('imageFile'))document.getElementById('imageFile').addEventListener('change',loadImage);
+fields+='<input type="file" id="imageFile" accept="image/*"><input id="imgWidth" type="number" min="1" max="10000" placeholder="Width (for resize)"><input id="imgHeight" type="number" min="1" max="10000" placeholder="Height (for resize)"><label for="quality">JPG quality (for compression)</label><input id="quality" type="range" min="10" max="95" value="70"><div id="imageResult" class="result">Choose an image.</div>';
+if(id==='password')fields+='<input id="length" type="number" value="16" min="4" max="64">';
+if(id==='qr')fields+='<input id="qrText" placeholder="Enter text or URL">';
+if(['age','percent','discount','gst','bmi','unit','timestamp'].includes(id))fields+='<input id="number1" type="number" placeholder="Enter value"><input id="number2" type="number" placeholder="Second value (if needed)">';
+if(id==='robots'||id==='sitemap'||id==='schema'||id==='og'||id==='serp')fields+='<input id="siteUrl" placeholder="Enter website URL">';
+content.innerHTML=fields+'<button class="tool-btn" onclick="runTool(\''+id+'\')">Run Tool</button><div id="output" class="result"></div>';
+let file=document.getElementById('imageFile');
+if(file)file.addEventListener('change',loadImage);
 area.scrollIntoView({behavior:'smooth'});
 }
-function closeTool(){area.style.display='none';stopSpeech();}
+function closeTool(){area.style.display='none';}
 function val(id){let e=document.getElementById(id);return e?e.value:'';}
-function showResult(s){let e=document.getElementById('result');if(e)e.textContent=s;}
-function copyResult(){
-let e=document.getElementById('result');if(!e)return;
-navigator.clipboard.writeText(e.textContent).then(()=>alert('Copied!')).catch(()=>alert('Copy manually.'));
-}
-function runTool(id){
-let s=val('mainInput'),t=s.trim();
-try{
+function showResult(s){let o=document.getElementById('output');if(o)o.textContent=s;}function runTool(id){
+let text=val('inputText');
+let result='';
+
 switch(id){
-case'word':showResult('Words: '+(t?t.split(/\s+/).length:0)+'\nCharacters: '+s.length+'\nSentences: '+(s.match(/[.!?]+/g)||[]).length);break;
-case'case':showResult('UPPERCASE:\n'+s.toUpperCase()+'\n\nlowercase:\n'+s.toLowerCase()+'\n\nTitle Case:\n'+s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()));break;
-case'duplicate':showResult([...new Set(s.split(/\r?\n/))].join('\n'));break;
-case'summary':{let a=t.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[t];showResult(a.slice(0,Math.max(1,Math.ceil(a.length*.35))).join(' '));break;}
-case'caption':showResult('✨ Discover '+val('topic')+'!\nShare your thoughts and let us know what you think! ❤️\n#Trending #Explore');break;
-case'hashtag':showResult('#'+val('topic').replace(/[^a-z0-9]/gi,'')+' #Trending #Explore #Viral #SocialMedia');break;
-case'seo':showResult(val('topic')+': Complete Guide and Latest Updates\nTop Things You Should Know About '+val('topic')+'\n'+val('topic')+': Tips and Important Information');break;
-case'meta':showResult('Explore '+val('topic')+' with our helpful guide. Discover useful information, important tips and everything you need to know.');break;
-case'charcount':showResult('Characters: '+s.length+'\nWithout spaces: '+s.replace(/\s/g,'').length);break;
-case'sentence':showResult('Sentences: '+(t?(t.match(/[.!?]+(?=\s|$)/g)||[]).length||1:0));break;
-case'reading':showResult('Estimated reading time: '+Math.max(1,Math.ceil((t?t.split(/\s+/).length:0)/200))+' minute(s)');break;
-case'reverse':showResult(s.split('').reverse().join(''));break;
-case'spaces':showResult(s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim());break;
-case'slug':showResult(t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));break;
-case'replace':showResult(s.split(val('findText')).join(val('replaceText')));break;
-case'diff':{let a=val('textA').split('\n'),b=val('textB').split('\n'),o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i]===b[i])o.push('  '+(a[i]||''));else{if(a[i]!==undefined)o.push('- '+a[i]);if(b[i]!==undefined)o.push('+ '+b[i]);}}showResult(o.join('\n'));break;}
-case'density':{let k=val('topic').toLowerCase(),w=t.toLowerCase().match(/\b\w+\b/g)||[],n=w.filter(x=>x===k).length;showResult('Keyword occurrences: '+n+'\nDensity: '+(w.length?(n/w.length*100).toFixed(2):0)+'%');break;}
-case'robots':showResult('User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml');break;
-case'sitemap':showResult('<?xml version="1.0"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+t.split(/\s+/).map(x=>'<url><loc>'+x+'</loc></url>').join('\n')+'\n</urlset>');break;
-case'schema':showResult(JSON.stringify({'@context':'https://schema.org','@type':'WebSite','name':val('topic'),'url':'https://example.com'},null,2));break;
-case'og':showResult('<meta property="og:title" content="'+val('topic')+'">\n<meta property="og:type" content="website">\n<meta property="og:description" content="Your description">');break;
-case'serp':showResult(val('serpTitle')+'\n'+val('serpUrl')+'\n'+val('serpDesc'));break;
-case'htmlfmt':case'cssfmt':case'jsfmt':showResult(s.replace(/>\s*</g,'>\n<').replace(/;\s*/g,';\n'));break;
-case'htmltext':showResult(new DOMParser().parseFromString(s,'text/html').body.textContent);break;
-case'url':showResult('Encoded:\n'+encodeURIComponent(s)+'\nDecoded:\n'+decodeURIComponent(s));break;
-case'base64':showResult('Encoded:\n'+btoa(unescape(encodeURIComponent(s)))+'\nDecoded:\n'+decodeURIComponent(escape(atob(s))));break;
-case'json':case'jsonvalid':{let j=JSON.parse(s);showResult(id==='json'?JSON.stringify(j,null,2):'Valid JSON ✓');break;}
-case'password':{let n=Number(val('passLength'))||16;if(n<6||n>64){showResult('Choose 6 to 64 characters.');break;}let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*',a=new Uint32Array(n);crypto.getRandomValues(a);showResult([...a].map(x=>c[x%c.length]).join(''));break;}
-case'qr':{let q=val('qrText');document.getElementById('qrResult').innerHTML='<img alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(q)+'">';break;}
-case'age':{let d=new Date(val('birthDate')),n=new Date(),a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;showResult('Age: '+a+' years');break;}
-case'percent':showResult('Result: '+(Number(val('numberA'))*Number(val('numberB'))/100));break;
-case'discount':{let a=Number(val('numberA')),b=Number(val('numberB'));showResult('Discount: '+(a*b/100)+'\nFinal Price: '+(a-a*b/100));break;}
-case'gst':{let a=Number(val('numberA')),b=Number(val('numberB'));showResult('GST: '+(a*b/100)+'\nTotal: '+(a+a*b/100));break;}
-case'bmi':{let h=Number(val('height'))/100,w=Number(val('weight'));showResult('BMI: '+(w/(h*h)).toFixed(1)+'\nScreening estimate only.');break;}
-case'unit':{let n=Number(val('unitValue')),u=val('unitType'),f={'km-mi':.621371,'mi-km':1.60934,'kg-lb':2.20462,'lb-kg':.453592}[u];showResult('Converted value: '+(u==='c-f'?n*9/5+32:u==='f-c'?(n-32)*5/9:n*f));break;}
-case'strength':{let p=val('passwordCheck'),n=(p.length>=8)+(p.length>=12)+(/[a-z]/.test(p)&&/[A-Z]/.test(p))+(/\d/.test(p))+(/[^a-z0-9]/i.test(p));showResult('Password strength: '+['Very weak','Weak','Fair','Good','Strong','Very strong'][Number(n)]);break;}
-case'lorem':showResult(('Lorem ipsum dolor sit amet, consectetur adipiscing elit. ').repeat(10));break;
-case'binary':showResult(/^[01 ]+$/.test(t)?t.split(' ').map(x=>String.fromCharCode(parseInt(x,2))).join(''):[...s].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' '));break;
-case'uuid':showResult(crypto.randomUUID());break;
-case'timestamp':showResult(val('unixValue')?'Date: '+new Date(Number(val('unixValue'))*1000):'Unix timestamp: '+Math.floor(new Date(val('dateValue')).getTime()/1000));break;
-default:showResult('Choose a valid tool.');
+
+case 'word':
+result='Words: '+(text.trim()?text.trim().split(/\s+/).length:0)+'\nCharacters: '+text.length;
+break;
+
+case 'charcount':
+result='Characters: '+text.length+'\nCharacters without spaces: '+text.replace(/\s/g,'').length;
+break;
+
+case 'case':
+result='UPPERCASE:\n'+text.toUpperCase()+'\n\nlowercase:\n'+text.toLowerCase()+'\n\nTitle Case:\n'+text.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+break;
+
+case 'duplicate':
+result=[...new Set(text.split('\n'))].join('\n');
+break;
+
+case 'summary':
+let sentences=text.match(/[^.!?]+[.!?]+/g)||[text];
+result=sentences.slice(0,Math.max(1,Math.ceil(sentences.length/3))).join(' ').trim();
+break;
+
+case 'caption':
+result='✨ '+val('topic')+' ✨\nMake every moment special!\nShare your thoughts below ❤️';
+break;
+
+case 'hashtag':
+result=val('topic').split(/\s+/).filter(Boolean).map(x=>'#'+x.replace(/[^\w]/g,'')).join(' ');
+break;
+
+case 'seo':
+result=val('topic')+' | Best Tips, Guide & Information';
+break;
+
+case 'meta':
+result='Discover everything about '+val('topic')+'. Explore useful information, helpful tips and the latest updates. Read more today!';
+break;
+
+case 'sentence':
+result='Sentences: '+(text.match(/[.!?]+/g)||[]).length;
+break;
+
+case 'reading':
+result='Estimated reading time: '+Math.max(1,Math.ceil(text.trim().split(/\s+/).filter(Boolean).length/200))+' minute(s)';
+break;
+
+case 'reverse':
+result=text.split('').reverse().join('');
+break;
+
+case 'spaces':
+result=text.replace(/\s+/g,' ').trim();
+break;
+
+case 'slug':
+result=text.toLowerCase().trim().replace(/[^\w\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-');
+break;
+
+case 'replace':
+result=text.split(val('findText')).join(val('replaceText'));
+break;
+
+case 'diff':
+result='First text length: '+text.length+'\nSecond text length: '+val('secondText').length+'\n\nFirst text:\n'+text+'\n\nSecond text:\n'+val('secondText');
+break;
+
+case 'density':
+let keyword=prompt('Enter keyword to check:');
+if(!keyword){return;}
+let count=(text.toLowerCase().match(new RegExp(keyword.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'))||[]).length;
+let total=text.trim()?text.trim().split(/\s+/).length:0;
+result='Keyword: '+keyword+'\nOccurrences: '+count+'\nDensity: '+(total?(count/total*100).toFixed(2):0)+'%';
+break;
+
+case 'robots':
+result='User-agent: *\nAllow: /\n\nSitemap: '+val('siteUrl').replace(/\/$/,'')+'/sitemap.xml';
+break;
+
+case 'sitemap':
+result='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+val('siteUrl')+'</loc></url>\n</urlset>';
+break;
+
+case 'schema':
+result=JSON.stringify({
+"@context":"https://schema.org",
+"@type":"WebSite",
+"name":val('siteUrl'),
+"url":val('siteUrl')
+},null,2);
+break;
+
+case 'og':
+result='<meta property="og:type" content="website">\n<meta property="og:title" content="Your Website Title">\n<meta property="og:description" content="Your website description">\n<meta property="og:url" content="'+val('siteUrl')+'">';
+break;
+
+case 'serp':
+result='Google Search Preview\n\n'+val('siteUrl')+'\nYour Website Title\nWrite a useful description of your page here.';
+break;
+
+case 'json':
+case 'jsonvalid':
+try{result=JSON.stringify(JSON.parse(text),null,2);}
+catch(e){result='Invalid JSON: '+e.message;}
+break;
+
+case 'htmlfmt':
+result=text.replace(/></g,'>\n<');
+break;
+
+case 'cssfmt':
+case 'jsfmt':
+result=text.replace(/\{/g,'{\n  ').replace(/;/g,';\n  ').replace(/\}/g,'\n}\n');
+break;
+
+case 'htmltext':
+let doc=new DOMParser().parseFromString(text,'text/html');
+result=doc.body.textContent.trim();
+break;
+
+case 'url':
+try{
+result=decodeURIComponent(text);
+}catch(e){
+result=encodeURIComponent(text);
 }
-}catch(e){showResult('Please check your input. '+e.message);}
+break;
+
+case 'base64':
+try{
+result=btoa(unescape(encodeURIComponent(text)));
+}catch(e){
+try{result=decodeURIComponent(escape(atob(text)));}
+catch(err){result='Invalid Base64 text.';}
 }
-function stopSpeech(){if('speechSynthesis'in window)speechSynthesis.cancel();}
+break;
+
+case 'binary':
+if(/^[01\s]+$/.test(text.trim())){
+try{result=text.trim().split(/\s+/).map(x=>String.fromCharCode(parseInt(x,2))).join('');}
+catch(e){result='Invalid binary.';}
+}else{
+result=text.split('').map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' ');
+}
+break;
+
+case 'lorem':
+result=('Lorem ipsum dolor sit amet, consectetur adipiscing elit. ').repeat(20);
+break;
+
+case 'password':
+let len=Math.min(64,Math.max(4,Number(val('length'))||16));
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+let bytes=new Uint8Array(len);
+crypto.getRandomValues(bytes);
+result=Array.from(bytes,b=>chars[b%chars.length]).join('');
+break;
+
+case 'speech':
+let spoken=prompt('Enter text to speak:');
+if(spoken&&'speechSynthesis'in window){
+speechSynthesis.cancel();
+speechSynthesis.speak(new SpeechSynthesisUtterance(spoken));
+result='Speaking your text...';
+}else{result='Speech is not supported in this browser.';}
+break;
+
+case 'qr':
+let qr=val('qrText');
+if(!qr){result='Enter text or URL first.';break;}
+document.getElementById('output').innerHTML='<img alt="QR Code" style="max-width:220px;background:white;padding:10px" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(qr)+'">';
+return;
+
+case 'age':
+let birth=new Date(val('number1'));
+if(isNaN(birth.getTime())){result='Enter a valid birth date in the value field.';break;}
+let now=new Date();
+let years=now.getFullYear()-birth.getFullYear();
+if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))years--;
+result='Your age is approximately '+years+' years.';
+break;
+
+case 'percent':
+result='Result: '+(Number(val('number1'))*Number(val('number2'))/100);
+break;
+
+case 'discount':
+let price=Number(val('number1')),discount=Number(val('number2'));
+result='Discount amount: '+(price*discount/100).toFixed(2)+'\nFinal price: '+(price-price*discount/100).toFixed(2);
+break;
+
+case 'gst':
+let amount=Number(val('number1')),rate=Number(val('number2'));
+result='GST amount: '+(amount*rate/100).toFixed(2)+'\nTotal amount: '+(amount+amount*rate/100).toFixed(2);
+break;
+
+case 'bmi':
+let weight=Number(val('number1')),height=Number(val('number2'))/100;
+if(!weight||!height){result='Enter weight in kg and height in cm.';break;}
+let bmi=weight/(height*height);
+result='Your BMI: '+bmi.toFixed(2);
+break;
+
+case 'unit':
+result='Kilometers to Miles: '+(Number(val('number1'))*0.621371).toFixed(3)+'\nMiles to Kilometers: '+(Number(val('number1'))/0.621371).toFixed(3);
+break;
+
+case 'strength':
+let score=0;
+if(text.length>=8)score++;
+if(/[A-Z]/.test(text))score++;
+if(/[a-z]/.test(text))score++;
+if(/[0-9]/.test(text))score++;
+if(/[^A-Za-z0-9]/.test(text))score++;
+result='Password strength: '+['Very Weak','Weak','Fair','Good','Strong','Very Strong'][score];
+break;
+
+case 'uuid':
+result=crypto.randomUUID();
+break;
+
+case 'timestamp':
+let stamp=Number(val('number1'));
+result=stamp?new Date(stamp>9999999999?stamp:stamp*1000).toString():'Current Unix timestamp: '+Math.floor(Date.now()/1000);
+break;
+
+default:
+result='This tool is not available yet.';
+}
+
+showResult(result);
+}
+
 function loadImage(){
-let f=document.getElementById('imageFile').files[0];if(!f)return;
-let r=new FileReader();r.onload=e=>{let im=new Image();im.onload=()=>{window.currentImage=im;document.getElementById('imageResult').textContent='Image loaded: '+im.width+' × '+im.height+'. Press Run Tool.';};im.src=e.target.result;};r.readAsDataURL(f);
+let f=document.getElementById('imageFile').files[0];
+if(!f)return;
+if(!f.type.startsWith('image/')){
+document.getElementById('imageResult').textContent='Please choose a valid image.';
+return;
 }
+let r=new FileReader();
+r.onload=e=>{
+let im=new Image();
+im.onload=()=>{
+window.currentImage=im;
+document.getElementById('imageResult').textContent='Image loaded: '+im.width+' × '+im.height+'. Press Run Tool.';
+};
+im.src=e.target.result;
+};
+r.readAsDataURL(f);
+}
+
 function processImage(id){
-let im=window.currentImage;if(!im){showResult('Choose an image first.');return;}
-let c=document.createElement('canvas'),w=im.width,h=im.height;
-if(id==='resize'){w=Number(val('imgWidth'))||w;h=Number(val('imgHeight'))||h;}
-c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
-let mime=id==='png'||id==='favicon'?'image/png':'image/jpeg';
-c.toBlob(b=>{let u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=id==='png'||id==='favicon'?'image.png':id==='resize'?'resized.jpg':'image.jpg';a.textContent='Download image';a.style.color='#a99cff';document.getElementById('imageResult').innerHTML='Image ready: ';document.getElementById('imageResult').appendChild(a);},mime,id==='compress'?Number(val('quality'))/100:.9);
+let im=window.currentImage;
+if(!im){showResult('Choose an image first.');return;}
+
+let c=document.createElement('canvas');
+let w=im.width,h=im.height,x=0,y=0,sx=im.width,sy=im.height;
+
+if(id==='resize'){
+w=Number(val('imgWidth'))||im.width;
+h=Number(val('imgHeight'))||im.height;
+if(w<1||h<1||w>10000||h>10000){
+showResult('Enter valid image dimensions.');
+return;
 }
+}
+
+if(id==='crop'){
+sx=sy=Math.min(im.width,im.height);
+x=(im.width-sx)/2;
+y=(im.height-sy)/2;
+w=h=sx;
+}
+
+c.width=w;c.height=h;
+c.getContext('2d').drawImage(im,x,y,sx,sy,0,0,w,h);
+
+if(id==='color'){
+let out=document.getElementById('imageResult');
+out.innerHTML='Tap the image to pick a colour:<br>';
+let preview=document.createElement('canvas');
+preview.width=Math.min(im.width,700);
+preview.height=Math.round(im.height*preview.width/im.width);
+preview.style.maxWidth='100%';
+preview.style.height='auto';
+preview.getContext('2d').drawImage(im,0,0,preview.width,preview.height);
+let info=document.createElement('div');
+preview.onclick=e=>{
+let rect=preview.getBoundingClientRect();
+let px=Math.floor((e.clientX-rect.left)*preview.width/rect.width);
+let py=Math.floor((e.clientY-rect.top)*preview.height/rect.height);
+let d=preview.getContext('2d').getImageData(px,py,1,1).data;
+let hex='#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+info.textContent='Colour: '+hex+' | RGB('+d[0]+', '+d[1]+', '+d[2]+')';
+};
+out.appendChild(preview);
+out.appendChild(info);
+return;
+}
+
+let mime=id==='png'||id==='favicon'?'image/png':'image/jpeg';
+
+c.toBlob(b=>{
+if(!b){showResult('Image conversion failed.');return;}
+let u=URL.createObjectURL(b);
+let a=document.createElement('a');
+a.href=u;
+a.download=id==='png'?'converted.png':id==='favicon'?'favicon.png':id==='resize'?'resized.jpg':id==='crop'?'cropped.jpg':'compressed.jpg';
+a.textContent='Download '+a.download;
+a.style.color='#a99cff';
+let out=document.getElementById('imageResult');
+out.innerHTML='Image ready: ';
+out.appendChild(a);
+},mime,id==='compress'?Math.max(.1,Math.min(.95,(Number(val('quality'))||70)/100)):.9);
+}
+
 const originalRunTool=runTool;
+
 runTool=function(id){
-if(['compress','resize','crop','png','jpg','favicon'].includes(id)){processImage(id);return;}
-if(id==='imgbase64'){let f=document.getElementById('imageFile').files[0];if(!f){document.getElementById('imageResult').textContent='Choose image first.';return;}let r=new FileReader();r.onload=e=>document.getElementById('imageResult').textContent=String(e.target.result).slice(0,10000);r.readAsDataURL(f);return;}
-if(id==='color'){document.getElementById('imageResult').textContent='Image color picker preview is not available in this basic version.';return;}
+if(['compress','resize','crop','png','jpg','favicon','color'].includes(id)){
+processImage(id);
+return;
+}
+if(id==='imgbase64'){
+let f=document.getElementById('imageFile').files[0];
+if(!f){showResult('Choose an image first.');return;}
+let r=new FileReader();
+r.onload=e=>showResult(e.target.result);
+r.readAsDataURL(f);
+return;
+}
 originalRunTool(id);
 };
 </script>
